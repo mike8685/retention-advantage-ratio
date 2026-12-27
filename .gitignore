@@ -1,7 +1,7 @@
 __pycache__/
 *.pyc
+.pytest_cache/
 *.aux
 *.log
 *.out
-*.png
-figure*.pdf
+main_rebuilt.pdf

@@ -1,0 +1,30 @@
+# Spacing (or interleaving) crossed with two or more retention intervals; cell means as proportions.
+# src: "text" = stated in the paper's text or printed on its figure; "figure" = read from a figure.
+# sem: +/- 1 SEM as reported or read; blank where not available (see sem_note).
+study,measure,condition,spacing_days,ri_days,n,mean,sem,src,sem_note
+KT2014,cued recall,massed,0,7,,0.635,0.055,figure,read from error bar
+KT2014,cued recall,lag 1 d,1,7,,0.860,0.035,figure,read from error bar
+KT2014,cued recall,lag 10 d,10,7,,0.640,0.055,figure,read from error bar
+KT2014,cued recall,massed,0,35,,0.425,0.050,figure,read from error bar
+KT2014,cued recall,lag 1 d,1,35,,0.585,0.040,figure,read from error bar
+KT2014,cued recall,lag 10 d,10,35,,0.545,0.065,figure,read from error bar
+RT2006,math test,massed,0,7,,0.75,0.07,text,read from error bar
+RT2006,math test,spaced 7 d,7,7,,0.70,0.07,text,read from error bar
+RT2006,math test,massed,0,28,,0.32,0.07,text,read from error bar
+RT2006,math test,spaced 7 d,7,28,,0.64,0.07,text,read from error bar
+R2015,math test,blocked,,1,63,0.64,0.0529,text,SD 0.42 / sqrt(63)
+R2015,math test,interleaved,,1,63,0.80,0.0416,text,SD 0.33 / sqrt(63)
+R2015,math test,blocked,,30,63,0.42,0.0542,text,SD 0.43 / sqrt(63)
+R2015,math test,interleaved,,30,63,0.74,0.0491,text,SD 0.39 / sqrt(63)
+B1993,recall,14 d interval,14,365,,0.62,0.05,figure,binomial with about 100 items per cell
+B1993,recall,14 d interval,14,730,,0.55,0.05,figure,binomial with about 100 items per cell
+B1993,recall,14 d interval,14,1095,,0.45,0.05,figure,binomial with about 100 items per cell
+B1993,recall,14 d interval,14,1825,,0.37,0.05,figure,binomial with about 100 items per cell
+B1993,recall,28 d interval,28,365,,0.67,0.05,figure,binomial with about 100 items per cell
+B1993,recall,28 d interval,28,730,,0.605,0.05,figure,binomial with about 100 items per cell
+B1993,recall,28 d interval,28,1095,,0.615,0.05,figure,binomial with about 100 items per cell
+B1993,recall,28 d interval,28,1825,,0.445,0.05,figure,binomial with about 100 items per cell
+B1993,recall,56 d interval,56,365,,0.755,0.045,figure,binomial with about 100 items per cell
+B1993,recall,56 d interval,56,730,,0.665,0.05,figure,binomial with about 100 items per cell
+B1993,recall,56 d interval,56,1095,,0.66,0.05,figure,binomial with about 100 items per cell
+B1993,recall,56 d interval,56,1825,,0.58,0.05,figure,binomial with about 100 items per cell
