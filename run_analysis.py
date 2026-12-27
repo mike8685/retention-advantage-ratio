@@ -150,7 +150,10 @@ def other_studies(rng, size=NBOOT):
     o = rs.load_other()
     rows = []
     fns = scale_fns()
-    for study, base in [("KT2014", "massed"), ("RT2006", "massed"), ("R2015", "blocked"), ("B1993", "14 d interval")]:
+    for study, base in [("KT2014", "massed"), ("RT2006", "massed"), ("R2015", "blocked"), ("B1993", "14 d interval"),
+                        ("E2020", "massed")]:
+        if study == "E2020":  # added later; its own stream leaves the draws of everything else unchanged
+            rng = np.random.default_rng(SEED + 1)
         s = o[o.study == study]
         m = s[s.condition == base].sort_values("ri_days")
         tm, pm, sm = m.ri_days.values.astype(float), m["mean"].values, m["sem"].values
@@ -174,6 +177,29 @@ def other_studies(rng, size=NBOOT):
                 row["k_lo"], row["k_hi"] = pct(kd[:, i], [2.5, 97.5])
                 row["extrapolated"] = bool(ex[i])
                 rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def crossover_check(size=NBOOT):
+    """Permutation-task studies: advantage at the short and the long delay, their difference, and how often
+    both signs of a crossover (massed ahead early, spaced ahead late) appear in the bootstrap."""
+    rng = np.random.default_rng(SEED + 2)
+    o, rows = rs.load_other(), []
+    for study, cond in [("RT2006", "spaced 7 d"), ("E2020", "lag 1 d"), ("E2020", "lag 11 d")]:
+        s = o[o.study == study]
+        m = s[s.condition == "massed"].sort_values("ri_days")
+        c = s[s.condition == cond].sort_values("ri_days")
+        pm, ps = (rs.draw_cells(x["mean"].values, x["sem"].values, rng, size) for x in (m, c))
+        for name, fn in scale_fns().items():
+            dr, ob = fn(ps, pm), fn(c["mean"].values, m["mean"].values)
+            row = dict(study=study, condition=cond, scale=name)
+            for lab, x, d in (("early", ob[0], dr[:, 0]), ("late", ob[1], dr[:, 1]),
+                              ("change", ob[1] - ob[0], dr[:, 1] - dr[:, 0])):
+                row[lab] = float(x)
+                row[lab + "_lo"], row[lab + "_hi"] = pct(d, [2.5, 97.5])
+            row["p_change"] = two_sided_p(dr[:, 1] - dr[:, 0])
+            row["share_reversed_early"] = float((dr[:, 0] < 0).mean())
+            rows.append(row)
     return pd.DataFrame(rows)
 
 
@@ -369,6 +395,8 @@ def main():
 
     oth = other_studies(rng)
     oth.to_csv(OUT / "other_studies_results.csv", index=False)
+
+    crossover_check().to_csv(OUT / "crossover_check.csv", index=False)
 
     sf, preds, params = surface_fits(d)
     sf.to_csv(OUT / "surface_fits.csv", index=False)

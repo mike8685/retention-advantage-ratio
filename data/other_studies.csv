@@ -28,3 +28,9 @@ B1993,recall,56 d interval,56,365,,0.755,0.045,figure,binomial with about 100 it
 B1993,recall,56 d interval,56,730,,0.665,0.05,figure,binomial with about 100 items per cell
 B1993,recall,56 d interval,56,1095,,0.66,0.05,figure,binomial with about 100 items per cell
 B1993,recall,56 d interval,56,1825,,0.58,0.05,figure,binomial with about 100 items per cell
+E2020,math test,massed,0,7,,0.586,0.061,figure,read from error bar; score out of 5 divided by 5; 38 to 40 per cell
+E2020,math test,lag 1 d,1,7,,0.415,0.061,figure,read from error bar; score out of 5 divided by 5; 38 to 40 per cell
+E2020,math test,lag 11 d,11,7,,0.551,0.061,figure,read from error bar; score out of 5 divided by 5; 38 to 40 per cell
+E2020,math test,massed,0,35,,0.267,0.061,figure,read from error bar; score out of 5 divided by 5; 38 to 40 per cell
+E2020,math test,lag 1 d,1,35,,0.322,0.061,figure,read from error bar; score out of 5 divided by 5; 38 to 40 per cell
+E2020,math test,lag 11 d,11,35,,0.395,0.061,figure,read from error bar; score out of 5 divided by 5; 38 to 40 per cell

@@ -18,7 +18,7 @@ abstract: >-
   gap by retention-interval cells of Cepeda et al. (2008) are analyzed on the success-ratio, odds
   and failure scales, which disagree about the direction of change from 7 to 70 days and agree that
   the advantage shrinks from 70 to 350 days. A scale-free retention-time multiplier, adapted from
-  Loftus (1985), is estimated in four datasets, with a state-trace check of its key assumption and
+  Loftus (1985), is estimated in five datasets, with a state-trace check of its key assumption and
   a simulation of how many retention intervals a study needs.
 keywords:
   - spacing effect

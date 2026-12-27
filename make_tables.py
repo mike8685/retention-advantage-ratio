@@ -150,11 +150,12 @@ def main():
 
     # ---------------------------------------------------------------- Table: other studies
     label = {"KT2014": "K\\\"upper-Tetzel et al.\\ (2014)", "RT2006": "Rohrer \\& Taylor (2006)",
-             "B1993": "Bahrick et al.\\ (1993)\\textsuperscript{b}", "R2015": "Rohrer et al.\\ (2015)\\textsuperscript{c}"}
-    cond = {"lag 1 d": "1-d lag", "lag 10 d": "10-d lag", "spaced 7 d": "7-d gap", "28 d interval": "28 vs.\\ 14 d",
+             "B1993": "Bahrick et al.\\ (1993)\\textsuperscript{b}", "R2015": "Rohrer et al.\\ (2015)\\textsuperscript{c}",
+             "E2020": "Ebersbach \\& Barzagar Nazari (2020)"}
+    cond = {"lag 1 d": "1-d lag", "lag 10 d": "10-d lag", "lag 11 d": "11-d lag", "spaced 7 d": "7-d gap", "28 d interval": "28 vs.\\ 14 d",
             "56 d interval": "56 vs.\\ 14 d", "interleaved": "interleaved"}
     rows = []
-    for study in ("KT2014", "RT2006", "B1993", "R2015"):
+    for study in ("KT2014", "RT2006", "E2020", "B1993", "R2015"):
         s = oth[oth.study == study]
         first = True
         for _, r_ in s.iterrows():
@@ -172,7 +173,8 @@ def main():
     g = lambda study, c, ri: oth[(oth.study == study) & (oth.condition == c) & (oth.ri == ri)].iloc[0]
     for nm, (study, c, ri) in dict(KTa=("KT2014", "lag 1 d", 35), KTb=("KT2014", "lag 10 d", 35),
                                    RTlate=("RT2006", "spaced 7 d", 28), RTearly=("RT2006", "spaced 7 d", 7),
-                                   Bfive=("B1993", "56 d interval", 1825)).items():
+                                   Bfive=("B1993", "56 d interval", 1825),
+                                   Ea=("E2020", "lag 1 d", 35), Eb=("E2020", "lag 11 d", 35)).items():
         r_ = g(study, c, ri)
         M[f"o{nm}"] = f"{f1(r_.kappa)} ({ci(r_.k_lo, r_.k_hi, f1, cap=20)})"
     b28 = oth[(oth.study == "B1993") & (oth.condition == "28 d interval") & ~oth.extrapolated]
@@ -180,6 +182,12 @@ def main():
     rt = oth[oth.study == "RT2006"].sort_values("ri")
     M["rtRatio"] = f"{sgn(rt.l_ratio.values[0])} and {sgn(rt.l_ratio.values[1])}"
     M["rtOdds"] = f"{sgn(rt.l_odds.values[0])} and {sgn(rt.l_odds.values[1])}"
+    cx = pd.read_csv(RES / "crossover_check.csv").set_index(["study", "condition", "scale"])
+    for nm, key in (("rtEarlyOdds", ("RT2006", "spaced 7 d", "odds")), ("ebEarlyOdds", ("E2020", "lag 11 d", "odds"))):
+        r_ = cx.loc[key]
+        M[nm] = f"{sgn(r_.early)} (95\\% CI {sgn(r_.early_lo)} to {sgn(r_.early_hi)})"
+    r_ = cx.loc[("E2020", "lag 11 d", "odds")]
+    M["ebChangeOdds"] = f"{sgn(r_.change)} (95\\% CI {sgn(r_.change_lo)} to {sgn(r_.change_hi)})"
     M["rtFail"] = f"{sgn(rt.l_fail.values[0])} and {sgn(rt.l_fail.values[1])}"
 
     # ---------------------------------------------------------------- Table: surfaces

@@ -23,17 +23,17 @@ Four parts, each tested:
 
 ## What was done
 
-**Phase 1. Literature.** Forgetting-rate measurement (Slamecka, Loftus, Wixted), removable interactions (Loftus, Wagenmakers), state-trace analysis (Bamber, Prince), gap by retention-interval studies, retrieval-practice forgetting-rate work, models. Written up in `LITERATURE_REVIEW.md`. All 33 reference DOIs resolve to the papers named, none retracted.
+**Phase 1. Literature.** Forgetting-rate measurement (Slamecka, Loftus, Wixted), removable interactions (Loftus, Wagenmakers), state-trace analysis (Bamber, Prince), gap by retention-interval studies, retrieval-practice forgetting-rate work, models. Written up in `LITERATURE_REVIEW.md`. All 37 reference DOIs resolve to the papers named, none retracted.
 
-**Phase 2. Data.** The 26 recall and 26 recognition cell means of Cepeda et al. (2008) were read from the 600-ppi raster of their Figure 3, with standard errors read from the error bars where visible and imputed elsewhere. Validation: the digitized cells reproduce the four published t statistics (6.5, 8.7, 8.5, 3.9 against 6.5, 8.9, 8.6, 3.9) and percentage improvements (10, 57, 109, 76 against 10, 59, 111, 77). Cells were also taken from Küpper-Tetzel et al. (2014), Rohrer and Taylor (2006), Bahrick et al. (1993) and Rohrer et al. (2015).
+**Phase 2. Data.** The 26 recall and 26 recognition cell means of Cepeda et al. (2008) were read from the 600-ppi raster of their Figure 3, with standard errors read from the error bars where visible and imputed elsewhere. Validation: the digitized cells reproduce the four published t statistics (6.5, 8.7, 8.5, 3.9 against 6.5, 8.9, 8.6, 3.9) and percentage improvements (10, 57, 109, 76 against 10, 59, 111, 77). Cells were also taken from Küpper-Tetzel et al. (2014), Rohrer and Taylor (2006), Ebersbach and Barzagar Nazari (2020), Bahrick et al. (1993) and Rohrer et al. (2015).
 
 **Phase 3. Analysis.** `run_analysis.py`: vertical contrasts with delta-method errors, between-interval contrasts by parametric bootstrap (10,000 draws), state trace by isotonic regression, κ by inverting a piecewise massed curve, six fitted surfaces, a design simulation. About half a minute to run. Twelve checks in `test_analysis.py` pass.
 
-**Phase 4. Manuscript.** Rewritten from the title down. Every number in the prose is a macro written by `make_tables.py`, so text and results cannot drift apart. Ten pages, five figures, six tables.
+**Phase 4. Manuscript.** Rewritten from the title down. Every number in the prose is a macro written by `make_tables.py`, so text and results cannot drift apart. Eleven pages, five figures, six tables.
 
 ## Decisions that are yours
 
-- **Title.** Changed to "Does the Spacing Advantage Grow With Delay? The Retention Advantage Ratio, Its Scale Dependence, and a Time-Based Alternative". The old title promised a framework the data do not support. If you want the old name kept for continuity on Zenodo, change one line in the tex and `CITATION.cff`.
+- **Title (settled: keep the new one).** Changed to "Does the Spacing Advantage Grow With Delay? The Retention Advantage Ratio, Its Scale Dependence, and a Time-Based Alternative". The old title promised a framework the data do not support. If you want the old name kept for continuity on Zenodo, change one line in the tex and `CITATION.cff`.
 - **What was cut.** The optimal-gap ratio table, the cost-adjusted ratio, and the sections on contextual interference, variability of practice and the new theory of disuse. None of them is touched by the new analysis, and the motor-learning material was the weakest part of version 1.1. They are in git history if you want any of them back as a separate paper.
 - **Old scripts.** `compute_Rt_analytical.py`, `generate_figures.py` and `test_model.py` are deleted from the working copy because the table they produce is withdrawn.
 - **Nothing is committed or pushed.** The Zenodo new-version step is also yours.
@@ -52,7 +52,8 @@ In order of how much each would strengthen the paper.
 ## Known limits of version 2.0
 
 - Digitized means; 13 of 26 recall standard errors imputed.
-- One primary dataset; the other three have two retention intervals or four participants, and their κ intervals are wide (for example 3.4, 1.4 to more than 20).
+- The Rohrer and Taylor (2006) crossover is not reliable at the early delay, and a larger study of the same kind of task (Ebersbach and Barzagar Nazari, 2020) found no reliable spacing effect. κ = 2.4 is a result about verbal facts.
+- One primary dataset; the other four have two retention intervals or four participants, and their κ intervals are wide (for example 3.4, 1.4 to more than 20).
 - κ is unidentified where the massed curve is flat. Recall at 350 days is in that region.
 - The data cannot separate a lower decay exponent from a stretched time scale.
 - The floor is inferred from one massed cell.
