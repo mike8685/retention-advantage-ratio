@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "The Retention Advantage Ratio: A Time-Indexed Framework for Evaluating Distributed Practice Efficiency"
+title: "Does the Spacing Advantage Grow With Delay? The Retention Advantage Ratio, Its Scale Dependence, and a Time-Based Alternative"
 type: software
 authors:
   - family-names: Wish
@@ -9,17 +9,22 @@ authors:
 doi: 10.5281/zenodo.23484598
 repository-code: "https://github.com/mike8685/retention-advantage-ratio"
 license: MIT
-version: "1.1.0"
-date-released: "2026-10-19"
+version: "2.0.0"
+date-released: "2026-12-27"
 abstract: >-
-  Code and manuscript for the retention advantage ratio R(t) = P_distributed(t) / P_blocked(t),
-  analyzed on the log scale. Under a power law of forgetting with a shared time scale, the
-  log-ratio separates exactly into an initial-strength term and a decay-rate term. The framework
-  is applied to the retention surface fitted by Cepeda et al. (2008), with model values compared
-  against data-implied values and a proposed reporting standard.
+  Code, data and manuscript for a reanalysis of how the advantage of spaced over massed practice
+  changes with the retention interval. The retention advantage ratio P_spaced(t) / P_massed(t) is
+  capped at 1 / P_massed, so its growth with delay is partly forced by the massed baseline. The 26
+  gap by retention-interval cells of Cepeda et al. (2008) are analyzed on the success-ratio, odds
+  and failure scales, which disagree about the direction of change from 7 to 70 days and agree that
+  the advantage shrinks from 70 to 350 days. A scale-free retention-time multiplier, adapted from
+  Loftus (1985), is estimated in five datasets, with a state-trace check of its key assumption and
+  a simulation of how many retention intervals a study needs.
 keywords:
   - spacing effect
   - distributed practice
   - retention interval
-  - desirable difficulties
+  - forgetting rate
+  - scale dependence
   - log response ratio
+  - horizontal comparison

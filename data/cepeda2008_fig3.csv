@@ -1,0 +1,33 @@
+# Cell means read from Cepeda, Vul, Rohrer, Wixted & Pashler (2008), Psychological Science 19, Figure 3 (600-ppi embedded raster).
+# n is from their Table 1. recall/recog are proportions correct. *_sem is +/- 1 SEM.
+# sem_src: "bar" = read from the error-bar caps; "imputed" = bar hidden by the marker, so SEM = k*sqrt(p(1-p)/n),
+#   with k set per retention interval so that the published t statistic for that interval is reproduced
+#   (recall: k = 0.31 at 7 d, 0.38 at 35 d, 0.21 for the two lowest 350-d cells; recognition: k = 0.33 throughout).
+# note: "anchored" = marker overlapped by neighbours; value set from the published percentage improvement over the zero gap.
+ri_days,gap_days,n,recall,recall_sem,recall_sem_src,recog,recog_sem,recog_sem_src,note
+7,0,60,0.887,,imputed,0.985,,imputed,
+7,1,66,0.975,,imputed,0.995,,imputed,anchored
+7,2,79,0.956,,imputed,0.995,,imputed,
+7,7,77,0.946,,imputed,0.990,,imputed,
+7,21,70,0.936,,imputed,0.990,,imputed,
+7,105,45,0.810,0.025,bar,0.978,,imputed,
+35,0,72,0.522,,imputed,0.885,,imputed,
+35,1,69,0.689,,imputed,0.945,,imputed,
+35,4,75,0.739,,imputed,0.965,,imputed,
+35,7,66,0.803,,imputed,0.972,,imputed,
+35,11,41,0.821,,imputed,0.970,,imputed,
+35,21,61,0.762,,imputed,0.965,,imputed,
+35,105,23,0.598,0.0475,bar,0.890,,imputed,
+70,0,55,0.295,0.023,bar,0.713,,imputed,
+70,1,67,0.4225,0.0225,bar,0.820,,imputed,
+70,7,59,0.606,0.025,bar,0.930,,imputed,
+70,14,51,0.5175,0.0305,bar,0.891,,imputed,
+70,21,49,0.617,0.031,bar,0.915,,imputed,
+70,105,27,0.425,0.030,bar,0.850,0.020,bar,
+350,0,45,0.125,,imputed,0.435,,imputed,
+350,1,34,0.128,,imputed,0.465,,imputed,
+350,7,43,0.148,0.016,bar,0.572,0.023,bar,
+350,21,25,0.2205,0.0275,bar,0.690,0.024,bar,
+350,35,41,0.200,0.022,bar,0.682,0.020,bar,
+350,70,26,0.2075,0.0255,bar,0.593,0.035,bar,
+350,105,28,0.1375,0.019,bar,0.528,0.022,bar,
