@@ -23,7 +23,7 @@ Four parts, each tested:
 
 ## What was done
 
-**Phase 1. Literature.** Forgetting-rate measurement (Slamecka, Loftus, Wixted), removable interactions (Loftus, Wagenmakers), state-trace analysis (Bamber, Prince), gap by retention-interval studies, retrieval-practice forgetting-rate work, models. Written up in `LITERATURE_REVIEW.md`. All 37 reference DOIs resolve to the papers named, none retracted.
+**Phase 1. Literature.** Forgetting-rate measurement (Slamecka, Loftus, Wixted), removable interactions (Loftus, Wagenmakers), state-trace analysis (Bamber, Prince), gap by retention-interval studies, retrieval-practice forgetting-rate work, models. Written up in `LITERATURE_REVIEW.md`. All 38 reference DOIs resolve to the papers named, none retracted.
 
 **Phase 2. Data.** The 26 recall and 26 recognition cell means of Cepeda et al. (2008) were read from the 600-ppi raster of their Figure 3, with standard errors read from the error bars where visible and imputed elsewhere. Validation: the digitized cells reproduce the four published t statistics (6.5, 8.7, 8.5, 3.9 against 6.5, 8.9, 8.6, 3.9) and percentage improvements (10, 57, 109, 76 against 10, 59, 111, 77). Cells were also taken from Küpper-Tetzel et al. (2014), Rohrer and Taylor (2006), Ebersbach and Barzagar Nazari (2020), Bahrick et al. (1993) and Rohrer et al. (2015).
 

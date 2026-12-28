@@ -14,6 +14,8 @@ Preprint, not peer reviewed. The PDF is `retention-advantage-ratio-preprint.pdf`
 
 Version 1.1 proposed the ratio R(t) = P_spaced(t) / P_massed(t) as a measure of how the spacing advantage grows with the retention interval. Version 2.0 tests that idea against cell-level data and finds that the answer depends on the measurement scale.
 
+The practical message: an effect of a learning method is an effect at a delay. Every study should report exactly when its test was given, any claim that a benefit lasts needs a second, later test, and measuring how long it lasts takes about four.
+
 1. **The ratio has a ceiling of 1 / P_massed.** It must rise as the massed baseline leaves the ceiling, whatever spacing does to forgetting.
 2. **Three scales, three answers.** In the 26 cells of Cepeda et al. (2008), the mean change from 7 to 70 days is positive on the success-ratio scale, indistinguishable from zero on the odds scale, and negative in sign on the failure scale. For a 1-day gap the log success ratio rises while the log odds ratio falls.
 3. **One result holds on every scale.** The advantage shrinks between 70 and 350 days at all four gaps tested at every delay. A power law with a shared time scale cannot produce that; a common floor near 12% recall can.
